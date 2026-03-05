@@ -1,0 +1,29 @@
+<!-- views/classrooms.ejs -->
+<h2>Classrooms</h2>
+
+<% if(userRole === 'admin'){ %>
+  <a href="/classrooms/add" class="btn" style="margin-bottom:20px;">Add New Classroom</a>
+<% } %>
+
+<table border="1" cellpadding="10" cellspacing="0" style="width:100%; border-collapse:collapse;">
+  <tr>
+    <th>Name</th>
+    <th>Capacity</th>
+    <th>Availability</th>
+    <% if(userRole === 'admin'){ %><th>Actions</th><% } %>
+  </tr>
+
+  <% classrooms.forEach(c => { %>
+    <tr>
+      <td><%= c.name %></td>
+      <td><%= c.capacity %></td>
+      <td><%= c.availability %></td>
+      <% if(userRole === 'admin'){ %>
+        <td>
+          <a href="/classrooms/edit/<%= c.id %>">Edit</a> | 
+          <a href="/classrooms/delete/<%= c.id %>">Delete</a>
+        </td>
+      <% } %>
+    </tr>
+  <% }) %>
+</table>

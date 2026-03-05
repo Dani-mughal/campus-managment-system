@@ -1,0 +1,19 @@
+{
+  "name": "dihazihub.pk",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node --optimize_for_size --max_old_space_size=90 index.js"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.2.4",
+    "ejs": "^4.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "multer": "^2.0.2",
+    "mysql": "^2.18.1",
+    "mysql2": "^3.17.0",
+    "pg": "^8.18.0"
+  }
+}
